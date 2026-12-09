@@ -1,0 +1,45 @@
+# ── secrets / local settings (never upload) ──
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# ── Claude / editor / OS ──
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# ── old deployment copies ──
+_auth_staging/
+_backend_full_staging/
+_deploy_staging/
+_update_staging/
+*.tar.gz
+*.zip
+
+# ── installed packages & builds ──
+node_modules/
+frontend/dist/
+laravel-base/vendor/
+laravel-base/public/storage
+laravel-base/public/build
+
+# ── runtime files ──
+*.log
+laravel-base/storage/logs/*
+laravel-base/storage/framework/cache/data/*
+laravel-base/storage/framework/sessions/*
+laravel-base/storage/framework/views/*
+
+# ── customer uploads (private) — product photos, logo and payment QR ARE uploaded ──
+laravel-base/storage/app/public/payment_screenshots/
+laravel-base/storage/app/public/payment_photos/
+laravel-base/storage/app/public/shop_order_payments/
+laravel-base/storage/app/private/
+
+# Real payment QR codes stay local only
+laravel-base/storage/app/public/payment_qr/

@@ -1,0 +1,23 @@
+{
+  // GitHub Codespaces: runs the whole app (Laravel API + MySQL + React) for testing.
+  // Open the codespace → wait for setup → the "Nitin Dugdhalay app" port (5174) opens in the browser.
+  "name": "Nitin Dugdhalay",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "20" },
+    "ghcr.io/devcontainers/features/sshd:1": { "version": "latest" }
+  },
+  "forwardPorts": [5174, 8000],
+  "portsAttributes": {
+    "5174": { "label": "Nitin Dugdhalay app", "onAutoForward": "openBrowser" },
+    "8000": { "label": "Laravel API (internal)", "onAutoForward": "silent" },
+    "3306": { "onAutoForward": "ignore" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh 2>&1 | tee /tmp/setup.log",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "customizations": {
+    "codespaces": { "openFiles": [".devcontainer/README.md"] }
+  }
+}
